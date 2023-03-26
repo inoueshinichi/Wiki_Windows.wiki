@@ -165,3 +165,29 @@ void CreateChildProcess()
   // ...
 }
 ```
+
+### WriteToPipe関数
+```
+void WriteToPipe()
+{
+  DWORD dwRead, dwWritten;
+  CHAR chBuf[BUFSIZE];
+  BOOL bSuccess;
+
+  for (;;)
+  {
+    bSuccess = ReadFile(g_hInputFileHandle, chBuf, BUFSIZE, &dwRead, NULL);
+    if (!bSuccess || dwRead == 0)
+        break;
+    
+    // 子プロセスの標準入力に書き込み
+    bSuccess = WriteFile(g_hChildStd_IN_Wr, chBuf, dwRead, &dwWritten, NULL);
+    if (!bSuccess)
+       break;
+  }
+
+  // 子プロセスのg_hChildStd_IN_Wrハンドルを閉じると, 子プロセス側の標準入力からの読み取りが終わる
+  if (!CloseHandle(g_hChildStd_IN_Wr))
+    ExitError(_T("Failed to close g_hChildStd_IN_Wr"));
+}
+```
