@@ -1,7 +1,8 @@
 ### 参考
 + 
 + 
-+
++ hstring https://learn.microsoft.com/ja-jp/uwp/cpp-ref-for-winrt/hstring
++ HSTRING https://learn.microsoft.com/ja-jp/windows/win32/winrt/hstring
 
 
 ## 文字コード定義
@@ -126,4 +127,4 @@
 ### Windows-(C++/)WinRT
 | 文字(列)型 | 内容 |
 | :-- | :-- |
-| hstring | - |
+| hstring | std::wstringと同じUTF-16 Unicode 文字のシーケンシャル. 加えて, オリジナルとしてHSTRING(Windowsランタイム文字列へのハンドル)を背後で操作する. |
