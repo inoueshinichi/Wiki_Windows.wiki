@@ -2,7 +2,7 @@
 + 
 + 
 
-## WinRTモジュール
+## WinRTモジュール(VisualStudioプロジェクトから確認できたもの)
 | モジュール名 | 概要 |
 | :-- | :-- |
 | Microsoft.Foundation | - |
