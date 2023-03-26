@@ -252,3 +252,40 @@ void ExitError(PTSTR lpszFunction)
   ExitProcess(1);
 }
 ```
+
+### 子プロセスのコード メイン
+```
+#define NOMAXMIN
+#include <windows.h>
+#include <cstdio>
+
+#define BUFSIZE 4096
+
+int main(int, char**)
+{
+  CHAR chBuf[BUFSIZE];
+  DWORD dwRead, dwWritten;
+  HANDLE hStdin, hStdout;
+  BOOL bSuccess = false;
+
+  // 標準入力と標準出力を取得
+  hStdin = GetStdHandle(STD_INPUT_HANDLE);
+  hStdout = GetStdHandle(STD_OUTPUT_HANDLE);
+  
+  if (hStdout == INVALID_HANDLE_VALUE || hStdin == INVALID_HANDLE_VALUE)
+    return 1;
+
+  for (;;)
+  {
+    bSuccess = ReadFile(hStdin, chBuf, BUFSIZE, &dwRead, NULL);
+    if (!bSuccess || dwRead == 0)
+      break;
+    
+    bSuccess = WriteFile(hStdout, chBuf, BUFSIZE, &dwWritten, NULL);
+    if (!bSuccess)
+      break;
+   }
+
+   return 0;
+}
+```
