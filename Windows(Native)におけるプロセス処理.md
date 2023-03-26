@@ -3,15 +3,17 @@
 + 
 
 ### 参考
-+ 
++ pipe https://rainbow-engine.com/pipe-comm-sample/
 + 
 
 
-### Windowsで子プロセスを作る
-1. 親プロセスの標準入力(ハンドル)と標準出力(ハンドル)を継承させる.
-2. 匿名パイプを使って, 親プロセスの標準入力の`WR`と子プロセス標準入力の`RD`をつなぐ.
+### Windowsでリダイレクトされた標準入力と標準出力を持つ子プロセスを作る
+1. CreatePipe()で, 親プロセス側で匿名パイプを使って, 子プロセスのリダイレクト用標準入力(ハンドル)と標準出力(ハンドル)を作る.
+2. SetHandleInformation()で, 子プロセスの標準入力の`WR`と標準出力の`RD`を閉じる.
+2. SETUPINFO構造体で, 親プロセスの標準入力の`WR`と子プロセス標準入力の`RD`をつなぐ. (リダイレクト) ※名前付きパイプはプロセスI/Oもリダイレクトできる.
 3. 同様に, 親プロセスの標準出力の`RD`と子プロセス標準出力の`WR`をつなぐ.
-4. 子プロセスの標準入力の`WR`と標準出力の`RD`を閉じる.
+5. 子プロセスを作成.
+6. 親プロセスからリダイレクト用の標準入力(ハンドル)と標準出力(ハンドル)を子プロセスに継承させる.  
 
 ### 親プロセスのコード メイン
 ```
@@ -113,6 +115,53 @@ int _tmain(int argc, TCHAR** argv)
 }
 ```
 
+### 子プロセスを作る
++ パイプを作成する前に行う.
+```
+void CreateChildProcess()
+{
+  TCHAR szCmdline[] = _T("child");
+  PROCESS_INFORMATION piProcInfo;
+  STARTUPINFO siStartInfo;
+  BOOL bSuccess = false;
+
+  // PROCESS_INFORMATION構造体の初期化
+  ZeroMemory(&piProcInfo, sizeof(PROCESS_INFORMATION));
   
+  // STARTUPINFO構造体の初期化. ここで, 子プロセスにリダイレクト用の標準入力と標準出力を継承する.
+  ZeroMemory(&siStartInfo, sizeof(STARTUPINFO));
+  siStartInfo.cb = sizeof(STARTUPINFO);
+  siStartInfo.hStdError = g_hChildStd_OUT_Wr;
+  siStartInfo.hStdOutput = g_hChildStd_OUT_Wr;
+  siStartInfo.hStdInput = g_hChildStd_IN_Rd;
+  siStartInfo.dwFlags |= STARTF_USESTDHANDLES;
 
+  // 子プロセス作成; CreateProcessAsUse, CreateProcessWithLogonもある. ユーザーアカウントレベルのセキュリティ属性をもつ子プロセスを作る
+  bSuccess = CreateProcess(
+                   NULL,      // 通常, NULL. NULLにすると第二引数のコマンドライン文字列で子プロセス名を指定.
+                   szCmdline, // コマンドライン引数
+                   NULL,      // プロセスセキュリティ属性
+                   NULL,      // プライマリースレッドセキュリティ属性
+                   true,      // ハンドルを継承するか否か
+                      0,      // 作成フラグ
+                   NULL,      // 親の環境変数を継承するか否か
+                   NULL,      // 親のカレントディレクトリを継承するか否か
+                   &siStartInfo, // 標準入力,標準出力の設定
+                   &piProcInfo   // 子プロセスの情報を受け取るための変数入力
+            );
 
+  if (!bSuccess)
+  {
+    // 子プロセスとプライマリースレッドへのハンドルを閉じる
+    CloseHandle(piProcInfo.hProcess);
+    CloseHandle(piProcInfo.hThread);
+
+    // 子プロセスの標準入力`Rd`と標準出力`Wr`を閉じる
+    CloseHandle(g_hChildStd_IN_Rd);
+    CloseHandle(g_hChildStd_OUT_Wr);
+  }
+
+  // piProcInfoを確認して子プロセスの状態をチェック
+  // ...
+}
+```
