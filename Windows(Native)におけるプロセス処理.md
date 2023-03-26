@@ -167,6 +167,7 @@ void CreateChildProcess()
 ```
 
 ### WriteToPipe関数
++ 親プロセスで読み込んだファイルデータを子プロセスの標準入力に渡す
 ```
 void WriteToPipe()
 {
@@ -189,5 +190,65 @@ void WriteToPipe()
   // 子プロセスのg_hChildStd_IN_Wrハンドルを閉じると, 子プロセス側の標準入力からの読み取りが終わる
   if (!CloseHandle(g_hChildStd_IN_Wr))
     ExitError(_T("Failed to close g_hChildStd_IN_Wr"));
+}
+```
+
+### ReadFromPipe関数
++ 子プロセスの標準出力からのデータを親プロセスの標準出力に渡す
+```
+void ReadFromPipe()
+{
+  DWORD dwRead, dwWritten;
+  CHAR chBuf[BUFSIZE];
+  BOOL bSuccess = false;
+  HANDLE hParentStdOut = GetStdHandle(STD_OUTPUT_HANDLE);
+
+  for (;;)
+  {
+    bSuccess = ReadFile(g_hChildStd_OUT_Rd, chBuf, BUFSIZE, &dwRead, NULL);
+    if (!bSuccess || dwRead == 0)
+      break;
+    
+    // 親プロセスの標準出力に渡す
+    bSuccess = WriteFile(hParentStdOut, chBuf, BUFSIZE, &dwWritten, NULL);
+    if (!bSuccess)
+      break;
+   }
+}
+```
+
+### WinApiエラー処理
++ よくあるパターンのFormatMessage関数によるメッセージの取得
+```
+void ExitError(PTSTR lpszFunction)
+{
+  LPVOID lpMsgBuf;
+  LPVOID lpDisplayBuf;
+  DWORD dw = GetLastError(); // エラーメッセージの番号
+
+  FormatMessage(
+     FORMAT_MESSAGE_ALLOCATION_BUFFER |
+     FORMAT_MESSAGE_FROM_SYSTEM |
+     FORMAT_MESSAGE_IGNORE_INSERTS,
+     NULL,
+     dw,
+     MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
+     (LPTSTR)&lpMsgBuf,
+     0,
+     NULL);
+
+  lpDisplayBuf = (LPVOID)LocalAlloc(
+                            LMEM_ZEROINIT,
+                            lstrlen((LPCTSTR)lpMsgBuf)) + lstrlen((LPCTSTR)(lpFunction) + 40) * sizeof(TCHAR)
+                         );
+
+  stringcohprintf((LPTSTR)lpDisplayBuf, 
+                  LocalSize(lpDisplayBuf) / sizeof(TCHAR), 
+                  _T("%s failed with error %d : %s), lpszFunction, dw, lpMsgBuf);
+
+  MessageBox(NULL, (LPCTSTR)lpDisplayBuf, _T("Error"), MB_OK);
+  LocalFree(lpMsgBuf);
+  LocalFree(lpDisplayBuf);
+  ExitProcess(1);
 }
 ```
