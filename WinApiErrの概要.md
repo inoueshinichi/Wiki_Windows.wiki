@@ -1,10 +1,10 @@
 ### 参考
-http://ir9.jp/prog/ayu/win32err.htm  
++ http://ir9.jp/prog/ayu/win32err.htm  
 
 ### Windows API Error (システムエラー)
-https://learn.microsoft.com/ja-jp/windows/win32/debug/error-handling  
-https://learn.microsoft.com/ja-jp/windows/win32/debug/about-error-handling  
-https://learn.microsoft.com/ja-jp/windows/win32/debug/error-handling-reference   
++ https://learn.microsoft.com/ja-jp/windows/win32/debug/error-handling  
++ https://learn.microsoft.com/ja-jp/windows/win32/debug/about-error-handling  
++ https://learn.microsoft.com/ja-jp/windows/win32/debug/error-handling-reference   
 #include <winerror.h>
 | 範囲 | URL |
 | :-- | :-- |
