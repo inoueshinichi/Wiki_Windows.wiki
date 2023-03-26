@@ -1,9 +1,9 @@
 ### 参考
-+ https://learn.microsoft.com/ja-jp/windows/win32/learnwin32/error-handling-in-com  
++ https://learn.microsoft.com/ja-jp/windows/win32/learnwin32/error-handling-in-com
++ https://learn.microsoft.com/ja-jp/cpp/windows/attributes/attribute-programming-faq?view=msvc-170  
 
 
 ### Windows ATL(COM) Error (HRESULT)
-https://learn.microsoft.com/ja-jp/cpp/windows/attributes/attribute-programming-faq?view=msvc-170  
 #include <atlbase.h>  
 | 名前 | 値 | 説明 |
 | :-- | :-- | :-- |
