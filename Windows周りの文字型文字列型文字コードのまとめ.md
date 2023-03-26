@@ -1,8 +1,12 @@
 ### 参考
 + 
-+ 
-+ hstring https://learn.microsoft.com/ja-jp/uwp/cpp-ref-for-winrt/hstring
-+ HSTRING https://learn.microsoft.com/ja-jp/windows/win32/winrt/hstring
++
++
++
++ HString::HString (WRT) https://learn.microsoft.com/ja-jp/cpp/cppcx/wrl/hstring-class?source=recommendations&view=msvc-170
++ Platform::String (C++/CX) https://learn.microsoft.com/ja-jp/cpp/cppcx/platform-string-class?view=msvc-170
++ hstring (WinRT/C++) https://learn.microsoft.com/ja-jp/uwp/cpp-ref-for-winrt/hstring
++ HSTRING (Windows Runtime) https://learn.microsoft.com/ja-jp/windows/win32/winrt/hstring
 
 
 ## 文字コード定義
@@ -117,14 +121,33 @@
 ### Windows-CX(C++/CX)
 | 文字(列)型 | 内容 |
 | :-- | :-- |
-未調査.
+| Platform::String^ | (C++/CLI)のヒープ型文字列`String^`と同じ. |
+| Platform::String | オリジナルとしてHSTRING(Windowsランタイム文字列へのハンドル)を背後で操作する. char16 UNICODE テキスト文字の配列. |
+| Platform::StringReference | 最小のコピー操作でPlatform::String^ 入力パラメーターから他のメソッドに文字列データを渡すために使用できる最適化の手法. |
 
 ### Windows-WRL
 | 文字(列)型 | 内容 |
 | :-- | :-- |
-未調査.
+| HString::HString | RAIIを利用してHSTRINGハンドルの生存期間を管理する文字列クラス. 内部表現はUTF-16文字のHSTRINGハンドル. |
 
 ### Windows-(C++/)WinRT
 | 文字(列)型 | 内容 |
 | :-- | :-- |
 | winrt::hstring | std::wstringと同じUTF-16 Unicode 文字のシーケンシャル. 加えて, オリジナルとしてHSTRING(Windowsランタイム文字列へのハンドル)を背後で操作する. |
+
+### HSTRING(Windowsランタイム文字列ハンドル)
++ 各言語で定義される文字列と共通性を持つ
+| 言語 | 文字列表現 |
+| :-- | :-- |
+| WinRT/C++ | winrt::hstring クラス |
+| C++/CX | Platform::String クラス |
+| JavaScript | String オブジェクト |
+| .Net Framework | System.String クラス |
+
+
+
+
+
+
+
+
