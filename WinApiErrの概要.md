@@ -6,6 +6,8 @@
 + https://learn.microsoft.com/ja-jp/windows/win32/debug/about-error-handling  
 + https://learn.microsoft.com/ja-jp/windows/win32/debug/error-handling-reference   
 #include <winerror.h>
+
+
 | 範囲 | URL |
 | :-- | :-- |
 | 0-499 | https://learn.microsoft.com/ja-jp/windows/win32/debug/system-error-codes--0-499- |
