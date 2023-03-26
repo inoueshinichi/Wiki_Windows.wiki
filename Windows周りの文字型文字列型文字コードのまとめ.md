@@ -22,15 +22,15 @@
 | STL | STLライブラリの標準組み込み |
 | Windows-C/C++ | MicrosoftがC/C++標準機構に準拠していなかった時期に独自に定義したWindows組み込み |
 | Windows-OLE ※オワコン | Object Linking and Embedding. Windowsの機能・仕様の一つで、複数のソフトウェアが連携したり、データを共有したりするための仕組み. |
-| Windows-COM | Component Object Model. OLEの後身. Microsoft社が提唱していた，ソフトウェアの機能を部品化して，外部から日々出して利用する仕組みを定めた技術仕様. 内部実装としてはC++の抽象インターフェースクラスとDLLライブラリで成り立っている. VC++からExcelやWordなどを操作するときに使う. DirectX系はCOMに属するのでゲーム開発などでは現在も主流. |
-| Windows-DCOM | Distributed COM. 拡張COM. |
+| Windows-COM 現役 | Component Object Model. OLEの後身. Microsoft社が提唱していた，ソフトウェアの機能を部品化して，外部から日々出して利用する仕組みを定めた技術仕様. 内部実装としてはC++の抽象インターフェースクラスとDLLライブラリで成り立っている. VC++からExcelやWordなどを操作するときに使う. DirectX系はCOMに属するのでゲーム開発などでは現在も主流. |
+| Windows-DCOM 現役 | Distributed COM. 拡張COM. |
 | Windows-ActiveX ※オワコン| OLEの仕組みをインターネットなどの通信ネットワークを通じて利用できるようにしたもの. 一般的に単にActiveXといった場合には, WebサーバからWebブラウザにソフトウェア部品を送信し, 即座に実行することができる「ActiveXコントロール」（ActiveX Control）のことを指すことが多い. |
-| Windows-ATL | Active Template Library. COMプログラミングを容易に行えるようにMicrosoft社によるテンプレートベースのC++専用ライブラリ. VC++からExcelやWordなどを操作するときに使う. |
+| Windows-ATL 現役 | Active Template Library. COMプログラミングを容易に行えるようにMicrosoft社によるテンプレートベースのC++専用ライブラリ. VC++からExcelやWordなどを操作するときに使う. |
 | Windows-MFC ※オワコン | Microsoft Foundation Class. Win32APIを利用しやすいように独自クラスでラッパーしたフレームワーク. 現在はWindows-CLI(.Net Framework)が主流のため, 衰退気味だが, 未だにC/C++でGUI実装するときには便利フレームワーク. |
 | Windows-CLI(C++/CLI) ※オワコン | Common Library Interface. .Net Framework(COM+新規MicrosoftWindowsAPI)にアクセスする際に使用する(主にC#とのブリッジ). .Net Frameworkはガーベッジコレクション(GC)を実装している. WindowsではGCを実装しているコードをマネージドコード, そうでないコードをアンマネージドコードとして分けている. また, 年代で呼び名が変わる. 2003年以前: C++マネージ拡張, 2003年以降: C++/CLI |
 | Windows-CX(C++/CX) ※オワコン | C++/CLIの後継. Windows 8 の Windows ストアで配信するアプリケーション開発に特化した C++ を拡張する構文を持つ. |
-| Windows-WRL ※オワコン | Windows Runtime C++ Template Library. ATLの後継. ただし, C++標準に基づく形式で実装されている. 内部ではATLを使用しているが, COM用にATLが提供していたいくつかの機能が省略されている. |
-| Windows-(C++/)WinRT | Windows Runtime. WRLの後継. C++17標準に基づく新しい形式で実装されている. ネイティブ拡張であるC++/CX, C#, JavaScript, TypeScriptの開発を支援する. Windows SDK 10.0.17134.0 以降は標準C++も選択できるようになった(C++/WinRT) |
+| Windows-WRL 影が薄い | Windows Runtime C++ Template Library. ATLの後継. ただし, C++標準に基づく形式で実装されている. 内部ではATLを使用しているが, COM用にATLが提供していたいくつかの機能が省略されている. |
+| Windows-(C++/)WinRT 使いずらい | Windows Runtime. WRLの後継. C++17標準に基づく新しい形式で実装されている. ネイティブ拡張であるC++/CX, C#, JavaScript, TypeScriptの開発を支援する. Windows SDK 10.0.17134.0 以降は標準C++も選択できるようになった(C++/WinRT) |
 + MicrosoftとしてはCOMと共通基盤ライブラリを持つ.Net Framework(多種多様なプラットフォームにおける共通基盤)をユーザーに利用することを求めている
 + C++ネイティブ開発者は, ATL(Microsoft規定), WRL(標準C++規定), C++/WinRT(標準C++17規定)のAPIを通じて.Net Framework(=COM実装)にアクセスして機能を利用する必要がある
 + C++ネイティブ開発者は, Windowsの中核であるCOMの仕様やAPIを勉強しろ!(DirectXもCOM実装だし...)
