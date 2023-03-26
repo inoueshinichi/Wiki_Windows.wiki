@@ -127,4 +127,4 @@
 ### Windows-(C++/)WinRT
 | 文字(列)型 | 内容 |
 | :-- | :-- |
-| hstring | std::wstringと同じUTF-16 Unicode 文字のシーケンシャル. 加えて, オリジナルとしてHSTRING(Windowsランタイム文字列へのハンドル)を背後で操作する. |
+| winrt::hstring | std::wstringと同じUTF-16 Unicode 文字のシーケンシャル. 加えて, オリジナルとしてHSTRING(Windowsランタイム文字列へのハンドル)を背後で操作する. |
