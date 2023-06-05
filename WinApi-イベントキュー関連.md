@@ -18,7 +18,7 @@
 + CreateDialogParamA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-createdialogparama
 + CreateDialogIndirectParamA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-createdialogindirectparama
 
-## Windowsのイベントキュー構造
+# Windowsのイベントキュー構造
 ```
                      OS
 ---------------------------------------------
@@ -114,17 +114,24 @@ case WM_USER+5:
 + 変換したメッセージは, 直接GlobalProcedureに送信される.
 + アクセラレータテーブルは, `LoadAccereleratorsA関数`で読み込み. または, `CreateAcceleratorTableA関数`で作成したものを指定する.
 
-## WindowProcedureとDialogProcedure
+
+
+# WindowProcedureとDialogProcedure
 + WindowProcedureは, デフォルト処理の場合, DefWindowProc()を呼び出す.
 + DialogProcedureは, デフォルト処理の場合, TRUEを返す.(DefWindowProc()は呼び出さない)
 + DialogProcedureは, `WM_INITDIALOG`と`WM_COMMAND`の2種類を処理するだけでよい.
 + WindowsOSは, ダイアログ生成時にWM_CREATEを投稿しない. かわりに`WM_INITDIALOG`をMsgQueueに投稿する.
 
+### Dialogの作成方法
 + アプリ側が下記のいずれかでダイアログを生成する場合, WM_INITDIALOGにおけるMSG構造体のLParam変数は自由に使える. 通常, オブジェクトポインタ`this`を格納する.
 1. DialogBoxParam() リソースファイルのダイアログテンプレートからモーダルダイアログの作成 (Create from Disk)
 2. DialogBoxIndirectParam() インメモリのダイアログテンプレートからモーダルダイアログの作成 (Create from Memory)
 3. CreateDialogParam() リソースファイルのダイアログテンプレートからモードレスダイアログの作成 (Create from Disk)
 4. CreateDialogIndirectParam() インメモリのダイアログテンプレートからモードレスダイアログの作成 (Create from Memory)
+
+### Dialogの入力フォーカスの指定
+
+
 
 
 
