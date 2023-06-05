@@ -9,6 +9,7 @@
 + PostQuitMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postquitmessage
 + DispatchMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postthreadmessagea
 + IsDialogMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-isdialogmessagea
++ TranslateMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-translatemessage
 
 
 ### Windowsのイベントキュー構造
@@ -62,16 +63,16 @@
 | PostQuitMessage | 非同期 | 所属するThreadMsgQueueにWM_QUITを投稿して, 所属スレッドの終了を要求する. 通常, WM_DESTROYの応答に使用する. |
 | DispatchMessageA | 同期 | 所属するThreadProcedureにメッセージを振り分ける. |
 | IsDialogMessageA | 同期 | メッセージがダイアログ宛か否かを確認する. ダイアログ宛の場合, DialogProcedureにメッセージを振り分ける. |
+| TranslateMessage | 同期 | キーボード入力(仮想キーメッセージ)を文字メッセージに変換して, 所属するThreadMsgQueueに文字メッセージ(WM_CHAR)を投稿する. |
 
 
-
-
++ WindowsOSは, hWndとThreadIDのマッピング情報をカーネル側で管理している.
 + 同期関数の場合, 処理中にQueueに届いたメッセージは下記の関数を用いて直接プロシージャに転送する.  
 1. SendMessage()
 2. SendMessageCallback()
 3. SendMessageTimeout()
 4. SendNotifyMessage()
-+ WindowsOSは, hWndとThreadIDのマッピング情報をカーネル側で管理している.
+
 
 ### SendMessage関数
 別スレッドから送信された可能性のあるメッセージを処理する前に  
@@ -87,5 +88,15 @@ case WM_USER+5:
   }
 }
 ```
+
+### IsDialogMessage関数
++ 本来はモードレスダイアログを対象としていたが,現在はコントロールを含む任意のウィンドウに使用できる.
++ WM_GETDLGCODEをダイアログProcedureに振り分けて処理する必要のあるコントロールを選択する.
++ DM_GETDEFIDとDM_SETDEFIDを任意のウィンドウに送信できるが, winuser.hでWM_USERとWM_USER+1のエイリアスになっているため使用禁止.
+
+### TranslateMessage関数
++ キーボードドライバによってASCII文字にマッピングされたキーに対してのみWM_CHARメッセージを生成する.
++ WM_KEYUPとWM_KEYDOWNの組合せは, WM_CHARまたはWM_DEADCHARを生成する.
++ WM_SYSKEYUPとWM_SYSKEYDOWNの組合せは, WM_SYSCHARまたはWM_SYSDEADCHARを生成する.
 
 
