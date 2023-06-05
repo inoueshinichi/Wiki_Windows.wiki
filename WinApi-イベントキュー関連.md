@@ -10,6 +10,9 @@
 + DispatchMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postthreadmessagea
 + IsDialogMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-isdialogmessagea
 + TranslateMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-translatemessage
++ TranslateAcceleratorA https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-translateacceleratora
++ LoadAccelerators https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-loadacceleratorsa
++ CreateAcceleratorTable https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-createacceleratortablea
 
 
 ### Windowsのイベントキュー構造
@@ -64,6 +67,8 @@
 | DispatchMessageA | 同期 | 所属するThreadProcedureにメッセージを振り分ける. |
 | IsDialogMessageA | 同期 | メッセージがダイアログ宛か否かを確認する. ダイアログ宛の場合, DialogProcedureにメッセージを振り分ける. |
 | TranslateMessage | 同期 | キーボード入力(仮想キーメッセージ)を文字メッセージに変換して, 所属するThreadMsgQueueに文字メッセージ(WM_CHAR)を投稿する. |
+| TranslateAcceleratorA | 同期 | メニューコマンドのアクセラレータキーを処理する. |
+
 
 
 + WindowsOSは, hWndとThreadIDのマッピング情報をカーネル側で管理している.
@@ -101,3 +106,7 @@ case WM_USER+5:
 + WM_SYSKEYUPとWM_SYSKEYDOWNの組合せは, WM_SYSCHARまたはWM_SYSDEADCHARを生成する.
 + アプリが他の目的で仮想キーメッセージを処理する場合は、TranslateMessageを呼び出すべきではない. (e.g. TranslateAccelerator関数がゼロ以外の値を返す場合)
 
+### TranslateAcceleratorA関数
++ 指定されたアクセラレータテーブルにキーエントリーが存在する場合, WM_KEYDOWNまたはWM_SYSKEYDOWNをWM_COMMANDまたはWM_SYSCOMMANDに変換する.
++ 変換したメッセージは, 直接GlobalProcedureに送信される.
++ アクセラレータテーブルは, `LoadAccereleratorsA関数`で読み込み. または, `CreateAcceleratorTableA関数`で作成したものを指定する.
