@@ -129,8 +129,11 @@ case WM_USER+5:
 3. CreateDialogParam() リソースファイルのダイアログテンプレートからモードレスダイアログの作成 (Create from Disk)
 4. CreateDialogIndirectParam() インメモリのダイアログテンプレートからモードレスダイアログの作成 (Create from Memory)
 
-### Dialogの入力フォーカスの指定
-
+### DialogProcedureにおける入力フォーカスの指定
++ WM_INITDIALOGから戻る前に入力フォーカスを指定したコントロールに割り当てるか否かを判断する必要がある.
++ DialogProcedureが`TRUE`を返す場合, WindowsOSは`wParam`に入っている`hWnd`のコントロールに自動フォーカスする.
++ フォーカス変更を行いたい場合, `SetFocus()関数`でコントロールを指定する.
++ `SetFocus()関数`で特定のコントロールにフォーカスする場合, DialogProcedureは`FALSE`を返すようにする.
 
 
 
