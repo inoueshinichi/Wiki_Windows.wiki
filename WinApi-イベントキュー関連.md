@@ -1,8 +1,12 @@
 ### 参考
 + SendMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-sendmessage
 + PeekMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-peekmessagea
-+ 
-
++ GetMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-getmessage
++ GetQueueStatus https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-getqueuestatus
++ GetInputState https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-getinputstate
++ PostMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postmessagea
++ PostThreadMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postthreadmessagea
++ PostQuitMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postquitmessage
 
 ### Windowsのイベントキュー構造
 ```
@@ -37,8 +41,21 @@
 | 関数名 | 同期/非同期 | 内容 |
 | :-- | :-- | :-- |
 | SendMessage | 同期 | 直接GlobalProcedureにメッセージを送る. |
-| PeekMessage | 非同期 | ThreadMsgQueueにあるメッセージを覗き見る. |
- 
+| PeekMessage | 非同期 | 所属するThreadMsgQueueにあるメッセージを覗き見る. |
+| GetMessage | 同期 | 所属するThreadMsgQueueにあるメッセージを取得する. |
+| GetQueueStatus | 同期 | 所属するThreadMsgQueueにあるメッセージの種類を取得する. |
+| GetInputState | 同期 | 所属するThreadMsgQueueにキーボードorマウスのメッセージが含まれているか確認する. |
+| PostMessage | 非同期 | 所属するThreadMsgQueueにメッセージを投稿する. |
+| PostThreadMessageA | 非同期 | 特定のThreadMsgQueueにメッセージを投稿する. |
+| PostQuitMessage | 非同期 | 所属するThreadMsgQueueにWM_QUITを投稿して, 所属スレッドの終了を要求する. 通常, WM_DESTROYの応答に使用する. |
+
+
++ 同期関数の場合, 処理中にQueueに届いたメッセージは下記の関数を用いて直接プロシージャに転送する.  
+1. SendMessage()
+2. SendMessageCallback()
+3. SendMessageTimeout()
+4. SendNotifyMessage()
++ WindowsOSは, hWndとThreadIDのマッピング情報をカーネル側で管理している.
 
 ### SendMessage関数
 別スレッドから送信された可能性のあるメッセージを処理する前に  
@@ -54,13 +71,5 @@ case WM_USER+5:
   }
 }
 ```
-
-### PeekMessageA関数
-ThreadMsgQueueを覗き見ている間に到着するメッセージは  
-下記の関数を用いて直接プロシージャに転送する.  
-+ SendMessage()
-+ SendMessageCallback()
-+ SendMessageTimeout()
-+ SendNotifyMessage()
 
 
