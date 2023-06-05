@@ -7,12 +7,20 @@
 + PostMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postmessagea
 + PostThreadMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postthreadmessagea
 + PostQuitMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postquitmessage
++ DispatchMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postthreadmessagea
 
 ### Windowsのイベントキュー構造
 ```
                     OS
 -------------------------------------------
                     App
+
+             Global Msg Queue
+             ----------------
+             |◆△○×□...
+             ----------------
+       | Global(Process) Procedure |
+                    
  ----- Thread1 -----  ----- Thread2 -----
  |  Msg Queue      |  |  Msg Queue      |
  |  -------------  |  |  -------------  |
@@ -30,11 +38,12 @@
  |    .            |  |    .            |
  -------------------  -------------------
 
-      | Grobal(Process) Procedure |
 ```
 + イベント駆動型構造
-+ 上記は,MultiThreadApartment(MTA)(本当のMTAは,スレッドプールを用意して一連のイベント駆動構造を開いているスレッドに割り当てる)
++ 上記は,MultiThreadApartment(MTA)(本当のMTAは,スレッドプールを用意して一連のイベント駆動構造を空きスレッドに割り当てる)
++ Dispatcherは, GlobalProcedure(メインスレッド)から開始して, 各スレッドProcedureに処理を振り分ける.
 + 各スレッドEventQueueにはスレッドProcedureが処理を完了する前に,どんどんMessageが溜まっていく.
++ ThreadMsgQueueとGlobalMsgQueueの2種類が存在する.
 
 
 ### イベント駆動に関するWinAPI関数
@@ -48,6 +57,9 @@
 | PostMessage | 非同期 | 所属するThreadMsgQueueにメッセージを投稿する. |
 | PostThreadMessageA | 非同期 | 特定のThreadMsgQueueにメッセージを投稿する. |
 | PostQuitMessage | 非同期 | 所属するThreadMsgQueueにWM_QUITを投稿して, 所属スレッドの終了を要求する. 通常, WM_DESTROYの応答に使用する. |
+| DispatchMessageA | 同期 | 所属するThreadProcedureにメッセージを振り分ける. |
+| IsDialogMessage
+
 
 
 + 同期関数の場合, 処理中にQueueに届いたメッセージは下記の関数を用いて直接プロシージャに転送する.  
