@@ -117,7 +117,8 @@ case WM_USER+5:
 
 
 
-# WindowProcedureとDialogProcedure
+# DialogProcedure
++ Procedureには, WindowProcedureとDialogProcedureの2種類がある.
 + WindowProcedureは, デフォルト処理の場合, DefWindowProc()を呼び出す.
 + DialogProcedureは, デフォルト処理の場合, TRUEを返す.(DefWindowProc()は呼び出さない)
 + DialogProcedureは, `WM_INITDIALOG`と`WM_COMMAND`の2種類を処理するだけでよい.
@@ -136,7 +137,11 @@ case WM_USER+5:
 + フォーカス変更を行いたい場合, `SetFocus()関数`でコントロールを指定する.
 + `SetFocus()関数`で特定のコントロールにフォーカスする場合, DialogProcedureは`FALSE`を返すようにする.
 
-
+### DialogProcedureのWM_COMMAND処理
++ ダイアログ(コントロール)は, ユーザーがアクションを起こすとDialogProcedureに(IsDialogMessage関数を経由して)WM_COMMANDを送信できる.
++ コントロール関係のメッセージの場合, wParamの上位バイトに通知コード, 下位バイトに制御識別子が格納されている.
++ lParamには, コントロールのhWndが格納される.
++ ユーザがダイアログの閉じるボタンを押した場合, ウィンドウの閉じるボタンを押した挙動と異なり, wParamに`IDCANCEL`を格納したWM_COMMANDが送信される.
 
 
 
