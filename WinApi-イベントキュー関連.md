@@ -17,6 +17,7 @@
 + DialogBoxIndirectParamA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-dialogboxindirectparama
 + CreateDialogParamA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-createdialogparama
 + CreateDialogIndirectParamA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-createdialogindirectparama
++ SetFocus https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-setfocus
 
 # Windowsのイベントキュー構造
 ```
