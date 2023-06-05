@@ -8,11 +8,13 @@
 + PostThreadMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postthreadmessagea
 + PostQuitMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postquitmessage
 + DispatchMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-postthreadmessagea
++ IsDialogMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-isdialogmessagea
+
 
 ### Windowsのイベントキュー構造
 ```
-                    OS
--------------------------------------------
+                     OS
+---------------------------------------------
                     App
 
              Global Msg Queue
@@ -21,22 +23,23 @@
              ----------------
        | Global(Process) Procedure |
                     
- ----- Thread1 -----  ----- Thread2 -----
- |  Msg Queue      |  |  Msg Queue      |
- |  -------------  |  |  -------------  |
- |  |◆△○×□...      |  |  |◆△○×□...      |
- |  -------------  |  |  -------------  |
- |                 |  |                 |
- |   Dispatcher    |  |   Dispatcher    |
- |   Proceduer     |  |   Proceduer     |
- |   EventLoop     |  |   EventLoop     |
- |                 |  |                 |
- |   □hWnd         |  |   □hWnd         |
- |   △hWnd         |  |   △hWnd         |
- |   ○hWnd         |  |   ○hWnd         |
- |    .            |  |    .            |
- |    .            |  |    .            |
- -------------------  -------------------
+ ------ Thread1 ------  ------ Thread2 ------
+ |  Msg Queue        |  |  Msg Queue        |
+ |  -------------    |  |  -------------    |
+ |  |◆△○×□...        |  |  |◆△○×□...        |
+ |  -------------    |  |  -------------    |
+ |                   |  |                   |
+ |   Dispatcher      |  |   Dispatcher      |
+ |   WindowProcedure |  |   WindowProcedure |
+ |   DialogProcedure |  |   DialogProcedure |
+ |   EventLoop       |  |   EventLoop       |
+ |                   |  |                   |
+ |   □hWnd           |  |   □hWnd           |
+ |   △hWnd           |  |   △hWnd           |
+ |   ○hWnd           |  |   ○hWnd           |
+ |    .              |  |    .              |
+ |    .              |  |    .              |
+ ---------------------  ---------------------
 
 ```
 + イベント駆動型構造
@@ -58,7 +61,8 @@
 | PostThreadMessageA | 非同期 | 特定のThreadMsgQueueにメッセージを投稿する. |
 | PostQuitMessage | 非同期 | 所属するThreadMsgQueueにWM_QUITを投稿して, 所属スレッドの終了を要求する. 通常, WM_DESTROYの応答に使用する. |
 | DispatchMessageA | 同期 | 所属するThreadProcedureにメッセージを振り分ける. |
-| IsDialogMessage
+| IsDialogMessageA | 同期 | メッセージがダイアログ宛か否かを確認する. ダイアログ宛の場合, DialogProcedureにメッセージを振り分ける. |
+
 
 
 
