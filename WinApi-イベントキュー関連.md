@@ -1,6 +1,6 @@
 ### 参考
 + SendMessage https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-sendmessage
-+ 
++ PeekMessageA https://learn.microsoft.com/ja-jp/windows/win32/api/winuser/nf-winuser-peekmessagea
 + 
 
 
@@ -37,6 +37,7 @@
 | 関数名 | 同期/非同期 | 内容 |
 | :-- | :-- | :-- |
 | SendMessage | 同期 | 直接GlobalProcedureにメッセージを送る. |
+| PeekMessage | 非同期 | ThreadMsgQueueにあるメッセージを覗き見る. |
  
 
 ### SendMessage関数
@@ -53,3 +54,13 @@ case WM_USER+5:
   }
 }
 ```
+
+### PeekMessageA関数
+ThreadMsgQueueを覗き見ている間に到着するメッセージは  
+下記の関数を用いて直接プロシージャに転送する.  
++ SendMessage()
++ SendMessageCallback()
++ SendMessageTimeout()
++ SendNotifyMessage()
+
+
