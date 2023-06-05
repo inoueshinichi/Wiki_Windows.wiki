@@ -95,8 +95,9 @@ case WM_USER+5:
 + DM_GETDEFIDとDM_SETDEFIDを任意のウィンドウに送信できるが, winuser.hでWM_USERとWM_USER+1のエイリアスになっているため使用禁止.
 
 ### TranslateMessage関数
++ 通常, メインのEventLoop内で呼び出す.
 + キーボードドライバによってASCII文字にマッピングされたキーに対してのみWM_CHARメッセージを生成する.
 + WM_KEYUPとWM_KEYDOWNの組合せは, WM_CHARまたはWM_DEADCHARを生成する.
 + WM_SYSKEYUPとWM_SYSKEYDOWNの組合せは, WM_SYSCHARまたはWM_SYSDEADCHARを生成する.
-
++ アプリが他の目的で仮想キーメッセージを処理する場合は、TranslateMessageを呼び出すべきではない. (e.g. TranslateAccelerator関数がゼロ以外の値を返す場合)
 
